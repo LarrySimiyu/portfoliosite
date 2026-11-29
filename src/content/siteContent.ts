@@ -1,0 +1,23 @@
+export const siteContent = {
+  name: { first: "Larry", last: "Simiyu" },
+  bio: "Hi, I'm Larry, and I've been making videos since I was 12. It turned into a full time job as a content creator, and I've built online communities with over 300K subscribers. I'm also a full stack software engineer and developer advocate. Videos or apps, I just love creating things and building communities around them.",
+  bioKeyWords: [
+    "videos",
+    "12",
+    "full",
+    "content",
+    "creator",
+    "communities",
+    "300k",
+    "subscribers",
+    "stack",
+    "software",
+    "engineer",
+    "developer",
+    "advocate",
+    "creating",
+    "building",
+  ],
+  currentRole: { prefix: "Currently", status: "Unemployed", mood: ":(" },
+  hireCallout: { text: "hire me?", email: "larry.simiyu@gmail.com" },
+} as const;
