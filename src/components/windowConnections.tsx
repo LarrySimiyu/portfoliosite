@@ -7,7 +7,7 @@ import type { StripProject } from "@/lib/projectStripLayout";
 type Point = { x: number; y: number };
 type Segment = { start: Point; end: Point };
 
-const NODE_RADIUS_PX = 5;
+const NODE_SIZE_PX = 10;
 
 function centerOf(box: WindowBox): Point {
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
@@ -37,6 +37,18 @@ function segmentBetween(from: WindowBox, to: WindowBox): Segment | null {
   };
 }
 
+function ConnectionNode({ center, color }: { center: Point; color: string }) {
+  return (
+    <rect
+      x={center.x - NODE_SIZE_PX / 2}
+      y={center.y - NODE_SIZE_PX / 2}
+      width={NODE_SIZE_PX}
+      height={NODE_SIZE_PX}
+      style={{ fill: color }}
+    />
+  );
+}
+
 export function WindowConnections({ windows }: { windows: StackedWindow<StripProject>[] }) {
   const connections = windows.flatMap((from, index) =>
     windows.slice(index + 1).flatMap((to) => {
@@ -63,8 +75,8 @@ export function WindowConnections({ windows }: { windows: StackedWindow<StripPro
           transition={{ duration: 0.3, ease: "easeOut" }}
         >
           <line x1={start.x} y1={start.y} x2={end.x} y2={end.y} />
-          <circle cx={start.x} cy={start.y} r={NODE_RADIUS_PX} style={{ fill: startColor }} />
-          <circle cx={end.x} cy={end.y} r={NODE_RADIUS_PX} style={{ fill: endColor }} />
+          <ConnectionNode center={start} color={startColor} />
+          <ConnectionNode center={end} color={endColor} />
         </motion.g>
       ))}
     </svg>
