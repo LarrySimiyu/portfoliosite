@@ -62,13 +62,13 @@ export function CursorDot() {
     <motion.div
       aria-hidden
       className={`pointer-events-none fixed top-0 left-0 z-50 transition-opacity duration-300 ${
-        label ? "" : "mix-blend-multiply"
+        label ? "" : "mix-blend-difference"
       }`}
       style={{ x, y, opacity: isVisible ? 1 : 0 }}
     >
       {label ? (
         <span
-          className="block -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 font-mono text-xs whitespace-nowrap"
+          className="block -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 font-mono text-xs whitespace-nowrap text-highlight-ink"
           style={{ backgroundColor: LABEL_COLOR }}
         >
           {label}

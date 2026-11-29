@@ -28,6 +28,8 @@ const ACTIVE_LIFT_PX = 8;
 const REVEAL_BASE_DELAY_MS = 250;
 const REVEAL_STAGGER_MS = 70;
 // Shared by the hidden sizer (final name) and the scrambling overlay, so scrambled text never changes layout.
+// Shared so the years on a label always match the category caption under it.
+const CAPTION_SIZE_CLASS = "text-[0.6875rem]";
 const LABEL_TEXT_CLASS =
   "block px-[0.08em] py-[0.2em] whitespace-nowrap [writing-mode:vertical-rl]";
 
@@ -35,7 +37,7 @@ function LabelText({ name, period }: { name: string; period?: string }) {
   return (
     <>
       {name}
-      {period ? <span className="ms-[0.7em] text-[0.68em]">{period}</span> : null}
+      {period ? <span className={`ms-[0.7em] ${CAPTION_SIZE_CLASS}`}>{period}</span> : null}
     </>
   );
 }
@@ -51,14 +53,16 @@ export function ProjectLabel({
   onToggle,
   onOpen,
 }: ProjectLabelProps) {
-  const fullText = project.period ? `${project.name} ${project.period}` : project.name;
+  const fullText = project.labelPeriod ? `${project.name} ${project.labelPeriod}` : project.name;
   const { display, phase } = useScrambleText(fullText, {
     startDelayMs: REVEAL_BASE_DELAY_MS + project.order * REVEAL_STAGGER_MS,
     replayToken,
     isEnabled: isMotionEnabled,
   });
   const displayName = display.slice(0, project.name.length);
-  const displayPeriod = project.period ? display.slice(project.name.length + 1) : undefined;
+  const displayPeriod = project.labelPeriod
+    ? display.slice(project.name.length + 1)
+    : undefined;
   const liftPx = project.liftPx + (emphasis === "active" ? ACTIVE_LIFT_PX : 0);
   const hasDetail = Boolean(project.detail);
 
@@ -93,16 +97,18 @@ export function ProjectLabel({
         style={{ rotate: `${project.tiltDeg}deg` }}
       >
         <span className={`${LABEL_TEXT_CLASS} invisible`}>
-          <LabelText name={project.name} period={project.period} />
+          <LabelText name={project.name} period={project.labelPeriod} />
         </span>
         <span
-          className={`${LABEL_TEXT_CLASS} absolute bottom-0 left-0 max-h-[calc(100%+3rem)] overflow-hidden`}
+          className={`${LABEL_TEXT_CLASS} absolute bottom-0 left-0 max-h-[calc(100%+3rem)] overflow-hidden text-highlight-ink`}
           style={{ backgroundColor: project.labelColor }}
         >
           <LabelText name={displayName} period={displayPeriod} />
         </span>
       </span>
-      <span className="font-mono text-[0.6875rem] tracking-[0.06em] text-muted [writing-mode:vertical-rl]">
+      <span
+        className={`font-mono ${CAPTION_SIZE_CLASS} tracking-[0.06em] text-muted [writing-mode:vertical-rl]`}
+      >
         {categoryLabel}
       </span>
       <span className="size-3.5 rounded-full" style={{ backgroundColor: project.dotColor }} />

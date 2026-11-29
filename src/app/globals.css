@@ -7,13 +7,15 @@
 }
 
 @theme {
-  --color-paper: #ffffff;
-  --color-ink: #111111;
-  --color-muted: #6e6e75;
+  --color-paper: #000000;
+  --color-ink: #ffffff;
+  --color-muted: #8e8e96;
   --color-card: #f2f2f0;
+  --color-highlight-ink: #111111;
 }
 
 :root {
+  color-scheme: dark;
   --highlight-mint: #b9ebd7;
   --highlight-peach: #fac9a1;
   --highlight-butter: #fce06e;

@@ -55,7 +55,7 @@ export function ProjectDetailDialog({ project, onClose }: ProjectDetailDialogPro
         <div data-detail-content className="flex items-center gap-3">
           <h2
             id={titleId}
-            className="px-[0.12em] text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-[1.15] tracking-[-0.02em]"
+            className="px-[0.12em] text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] leading-[1.15] tracking-[-0.02em] text-highlight-ink"
             style={{ backgroundColor: project.labelColor }}
           >
             {project.name}
@@ -64,7 +64,7 @@ export function ProjectDetailDialog({ project, onClose }: ProjectDetailDialogPro
           <button
             type="button"
             onClick={onClose}
-            className={`px-2.5 py-1 font-mono text-xs outline-offset-2 outline-ink focus-visible:outline-2 ${
+            className={`px-2.5 py-1 font-mono text-xs text-highlight-ink outline-offset-2 outline-ink focus-visible:outline-2 ${
               hasFinePointer ? "sr-only focus-visible:not-sr-only" : ""
             }`}
             style={{ backgroundColor: highlightVar("butter") }}

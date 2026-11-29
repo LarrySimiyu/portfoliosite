@@ -1,14 +1,8 @@
 import { workExperience } from "@/content/workExperience";
 
-export type ProjectResult = {
-  value: string;
-  label: string;
-};
-
 export type ProjectDetail = {
   paragraphs: string[];
   technologies?: string[];
-  results?: ProjectResult[];
 };
 
 export type Project = {

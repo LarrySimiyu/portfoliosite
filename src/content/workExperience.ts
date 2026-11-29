@@ -15,10 +15,6 @@ export const workExperience: Project[] = [
       ],
       // DaVinci Resolve is an example pick.
       technologies: ["YouTube", "Discord", "DaVinci Resolve"],
-      results: [
-        { value: "26K", label: "YouTube subscribers" },
-        { value: "500", label: "Discord members" },
-      ],
     },
   },
   {
@@ -33,7 +29,6 @@ export const workExperience: Project[] = [
       ],
       // Everything after Salesforce is an example pick.
       technologies: ["Salesforce", "TypeScript", "Node.js", "SQL"],
-      results: [{ value: "Daily", label: "Salesforce migrations, automated" }],
     },
   },
   {
@@ -48,12 +43,6 @@ export const workExperience: Project[] = [
       ],
       // React is an example pick.
       technologies: ["SharePoint", "JavaScript", "React", "Accessibility"],
-      results: [
-        { value: "+45%", label: "state worker engagement" },
-        { value: "100%", label: "ADA compliance" },
-        { value: "5", label: "state agency websites" },
-        { value: "10,000+", label: "daily users" },
-      ],
     },
   },
   {
@@ -68,17 +57,13 @@ export const workExperience: Project[] = [
       ],
       // All example picks.
       technologies: ["React", "TypeScript", "Node.js", "PostgreSQL"],
-      results: [
-        { value: "80%", label: "support blockers cleared" },
-        { value: "50%", label: "shorter client-contractor cycles" },
-      ],
     },
   },
   {
     id: "karat-financial",
     name: "Karat Financial",
     role: "Software Engineer",
-    period: "Jul 2021 – Dec 2021",
+    period: "Jul 2021 – Jan 2022",
     detail: {
       paragraphs: [
         "I led a full refactor of the codebase, which sped up deploys and paid down a lot of technical debt.",
@@ -86,14 +71,13 @@ export const workExperience: Project[] = [
       ],
       // All example picks.
       technologies: ["React", "TypeScript", "Node.js", "GraphQL"],
-      results: [{ value: "3x", label: "faster creator account support" }],
     },
   },
   {
     id: "oudi-mobi",
     name: "Oudi Mobi",
     role: "Mobile Developer",
-    period: "Jan 2020 – Dec 2020",
+    period: "Jan 2020 – Jan 2021",
     detail: {
       paragraphs: [
         "I took the iOS beta from architecture all the way to the App Store. Then I led the move from Swift to Flutter so we could build for iOS and Android at the same time.",
@@ -101,7 +85,6 @@ export const workExperience: Project[] = [
       ],
       // Firebase comes from the old site's Oudi write-up, not the resume.
       technologies: ["Swift", "Flutter", "Firebase"],
-      results: [{ value: "+75%", label: "first-week adoption" }],
     },
   },
   {
@@ -115,11 +98,6 @@ export const workExperience: Project[] = [
       ],
       // Premiere Pro is an example pick.
       technologies: ["YouTube", "Premiere Pro"],
-      results: [
-        { value: "250K", label: "subscribers" },
-        { value: "40M", label: "views" },
-        { value: "+35%", label: "client social engagement" },
-      ],
     },
   },
 ];

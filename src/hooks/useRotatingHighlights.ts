@@ -102,7 +102,7 @@ export function useRotatingHighlights({
   words,
   keyWordIndexes,
   count = 4,
-  intervalMs = 3200,
+  intervalMs = 5000,
   isPaused = false,
 }: RotatingHighlightOptions): HighlightMap {
   const [highlights, setHighlights] = useState<HighlightMap>(() =>

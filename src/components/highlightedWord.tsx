@@ -41,7 +41,9 @@ function renderLetters(text: string, swappedLetters: number[]): ReactNode[] {
 export function HighlightedWord({ text, highlight }: HighlightedWordProps) {
   return (
     <span
-      className="-mx-[0.1em] px-[0.1em] pt-[0.03em] pb-[0.07em] whitespace-nowrap transition-colors duration-500 ease-out"
+      className={`-mx-[0.1em] px-[0.1em] pt-[0.03em] pb-[0.07em] whitespace-nowrap transition-colors duration-500 ease-out ${
+        highlight ? "text-highlight-ink" : ""
+      }`}
       style={{ backgroundColor: highlight ? highlightVar(highlight.color) : "transparent" }}
     >
       {highlight ? renderLetters(text, highlight.swappedLetters) : text}

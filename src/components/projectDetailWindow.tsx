@@ -88,7 +88,7 @@ export function ProjectDetailWindow({
         <div className="flex items-end justify-between gap-3">
           <h2
             id={titleId}
-            className="px-[0.12em] text-[1.375rem] leading-[1.2] tracking-[-0.02em]"
+            className="px-[0.12em] text-[1.375rem] leading-[1.2] tracking-[-0.02em] text-highlight-ink"
             style={{ backgroundColor: project.labelColor }}
           >
             {project.name}
