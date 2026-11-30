@@ -69,6 +69,17 @@ export const projectCategories: ProjectCategory[] = [
           technologies: ["React Native", "Firebase", "Claude API"],
         },
       },
+      {
+        id: "remarkable-journal",
+        name: "reMarkable Journal",
+        githubHref: "https://github.com/LarrySimiyu/remarkable-journal",
+        detail: {
+          paragraphs: [
+            "I turned my overpriced remarkable smart tablet into a smart AI journal. All my handwritten entries get analyzed and give me healthy feedback. Made this for people who love taking moments to reflect!",
+          ],
+          technologies: ["Python", "Claude API"],
+        },
+      },
     ],
   },
   {
